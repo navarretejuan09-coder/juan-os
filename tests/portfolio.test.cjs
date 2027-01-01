@@ -74,7 +74,11 @@ function createStapleyHarness() {
 test('all inline JavaScript parses without syntax errors', () => {
   assert.ok(scripts.length >= 3, 'Expected portfolio and Stapley inline scripts');
   scripts.forEach((script, index) => {
-    assert.doesNotThrow(() => new vm.Script(script, { filename: `inline-${index}.js` }));
+    try {
+      new vm.Script(script, { filename: 'inline-' + index + '.js' });
+    } catch (error) {
+      throw new Error('Inline script ' + index + ' failed: ' + error.message + '\n' + error.stack);
+    }
   });
 });
 
