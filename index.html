@@ -208,7 +208,7 @@ function renderBadges(){document.getElementById('progress').textContent=opened.s
  document.getElementById('stapley-next').addEventListener('click',next);
  document.getElementById('stapley-quiet').addEventListener('click',()=>{root.classList.add('is-quiet');tab.hidden=false;});
  document.getElementById('stapley-close').addEventListener('click',()=>{root.classList.add('is-hidden');tab.hidden=false;});
- tab.addEventListener('click',()=>{root.classList.remove('is-hidden');speak('Reporting for duty','I'm Stapley. Tap me any time you want a hint.');});
+ tab.addEventListener('click',()=>{root.classList.remove('is-hidden');speak("Reporting for duty","I'm Stapley. Tap me any time you want a hint.");});
  document.addEventListener('click',e=>{
   const item=e.target.closest('[data-open], [id^="launch-"]'); if(!item)return;
   const key=item.dataset.open||item.id.replace('launch-','');
