@@ -98,6 +98,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.classList.co
 <script>
 (()=>{
 const dialog=document.getElementById('dialog'),title=document.getElementById('dialog-title'),content=document.getElementById('dialog-content'),task=document.getElementById('task-apps'),win=document.querySelector('.window');
+const titlebar=win.querySelector('.window-head');let dragOffset=null;
+titlebar.style.cursor='move';
+titlebar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<600||maximized)return;const r=win.getBoundingClientRect();dragOffset={x:e.clientX-r.left,y:e.clientY-r.top};titlebar.setPointerCapture(e.pointerId);});
+titlebar.addEventListener('pointermove',e=>{if(!dragOffset)return;win.style.position='fixed';win.style.margin='0';win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragOffset.x))+'px';win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight,e.clientY-dragOffset.y))+'px';});
+titlebar.addEventListener('pointerup',()=>dragOffset=null);titlebar.addEventListener('pointercancel',()=>dragOffset=null);
+
 let app='',minimized=false,maximized=false,opened=new Set(),badges=new Set(JSON.parse(localStorage.getItem('juanos-badges')||'[]'));
 const unlock=k=>{badges.add(k);localStorage.setItem('juanos-badges',JSON.stringify([...badges]));};
 const apps={
