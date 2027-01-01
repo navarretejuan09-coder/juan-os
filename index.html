@@ -52,21 +52,21 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 @media(max-width:600px){.game-key{height:45px}}
 
 /* Stapley — the red-stapler desktop sidekick */
-.stapley{position:fixed;right:clamp(10px,2.2vw,28px);bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;width:190px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;font-family:Tahoma,"Segoe UI",sans-serif}
-.stapley-bubble{position:relative;width:min(190px,calc(100vw - 28px));padding:10px 11px 9px;background:#fffdf2;color:#252525;border:2px solid #333;border-radius:8px;box-shadow:3px 4px 0 #00383a66;font-size:11px;line-height:1.35;pointer-events:auto;transform-origin:bottom right;animation:stapley-pop .28s cubic-bezier(.2,.8,.2,1)}
+.stapley{position:fixed;right:clamp(10px,2.2vw,28px);bottom:calc(58px + env(safe-area-inset-bottom));z-index:20;width:190px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:auto;font-family:Tahoma,"Segoe UI",sans-serif}
+.stapley-bubble{position:relative;pointer-events:auto;width:min(190px,calc(100vw - 28px));padding:10px 11px 9px;background:#fffdf2;color:#252525;border:2px solid #333;border-radius:8px;box-shadow:3px 4px 0 #00383a66;font-size:11px;line-height:1.35;pointer-events:auto;transform-origin:bottom right;animation:stapley-pop .28s cubic-bezier(.2,.8,.2,1)}
 .stapley-bubble:after{content:"";position:absolute;right:25px;bottom:-8px;width:12px;height:12px;background:#fffdf2;border-right:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
 .stapley-bubble strong{display:block;font-size:12px;margin-bottom:3px;color:#a51e25}
 .stapley-bubble p{margin:0 13px 0 0}
 .stapley-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:7px}
 .stapley-actions button{border:1px solid #777;background:#e8e8e8;color:#222;padding:3px 7px;border-radius:3px;font:10px Tahoma,sans-serif;min-height:25px}
 .stapley-close{position:absolute;right:5px;top:4px;border:0!important;background:transparent!important;font-size:15px!important;padding:0 4px!important;min-height:20px!important}
-.stapley-mascot{width:82px;height:67px;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(2px 3px 0 #00383a70);animation:stapley-float 3.2s ease-in-out infinite;touch-action:manipulation}
+.stapley-mascot{pointer-events:auto;position:relative;z-index:1;width:82px;height:67px;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(2px 3px 0 #00383a70);animation:stapley-float 3.2s ease-in-out infinite;touch-action:manipulation}
 .stapley-mascot svg{width:100%;height:100%;overflow:visible;image-rendering:pixelated}
 .stapley-mascot:focus-visible{outline:2px dashed white;outline-offset:3px}
 .stapley-mascot .stapley-eye{transform-box:fill-box;transform-origin:center;animation:stapley-blink 5s infinite}
 .stapley.is-quiet .stapley-bubble{display:none}
 .stapley.is-hidden{display:none}
-.stapley-tab{position:fixed;right:10px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;border:2px outset #fff;background:#c0c0c0;color:#111;padding:6px 9px;font:11px Tahoma,sans-serif;box-shadow:2px 2px 0 #0004}
+.stapley-tab{position:fixed;right:10px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:21;border:2px outset #fff;background:#c0c0c0;color:#111;padding:6px 9px;font:11px Tahoma,sans-serif;box-shadow:2px 2px 0 #0004}
 @keyframes stapley-pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes stapley-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes stapley-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
@@ -202,6 +202,8 @@ function renderBadges(){document.getElementById('progress').textContent=opened.s
  let index=0,hideTimer;
  function speak(head,body){title.textContent='Stapley · '+head;message.textContent=body;bubble.style.display='block';root.classList.remove('is-quiet');tab.hidden=true;clearTimeout(hideTimer);}
  function next(){index=(index+1)%tips.length;speak(tips[index][0],tips[index][1]);}
+ root.dataset.stapleyControlsReady='true';
+ [document.getElementById('stapley-next'),document.getElementById('stapley-quiet'),document.getElementById('stapley-close'),tab,mascot].forEach(control=>control.addEventListener('click',e=>e.stopPropagation()));
  mascot.addEventListener('click',()=>{if(root.classList.contains('is-quiet')){speak('Back on the job','Tap Tell me more for a tour, or choose any desktop icon.');return;}next();});
  document.getElementById('stapley-next').addEventListener('click',next);
  document.getElementById('stapley-quiet').addEventListener('click',()=>{root.classList.add('is-quiet');tab.hidden=false;});
