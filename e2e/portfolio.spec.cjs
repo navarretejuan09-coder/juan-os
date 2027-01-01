@@ -17,24 +17,26 @@ test('Start menu opens a portfolio section', async ({ page }) => {
   await expect(page.locator('#start-menu')).toBeVisible();
   await page.locator('#start-menu [data-open="experience"]').click();
   await expect(page.locator('#dialog')).toBeVisible();
-  await expect(page.locator('#dialog-title')).toHaveText('Experience');
+  await expect(page.locator('#dialog-title')).toHaveText('Professional Experience');
 });
 
 test('DevWord accepts on-screen keyboard input', async ({ page }) => {
-  await page.locator('#launch-devword').click();
+  // The desktop tile and Start-menu item share a legacy ID; scope to the desktop tile.
+  await page.locator('.tile#launch-devword').click();
   await expect(page.locator('#dialog-title')).toContainText('DevWord');
-  await page.getByRole('button', { name: 'A', exact: true }).click();
+  await page.locator('#gw-keys').getByRole('button', { name: 'A', exact: true }).click();
   await expect(page.locator('#gw-board .game-row').first()).toContainText('A');
 });
 
 test('Stapley helper controls work with real pointer clicks', async ({ page }) => {
-  await page.getByRole('button', { name: 'Quiet' }).click();
+  await page.locator('#stapley-quiet').click();
   await expect(page.locator('#stapley')).toHaveClass(/is-quiet/);
-  await page.getByRole('button', { name: 'Stapley', exact: true }).click();
+  await page.locator('#stapley-mascot').click();
   await expect(page.locator('#stapley')).not.toHaveClass(/is-quiet/);
-  await page.getByRole('button', { name: 'Hide Stapley\'s speech bubble' }).click();
+  await page.locator('#stapley-close').click();
   await expect(page.locator('#stapley')).toHaveClass(/is-hidden/);
-  await page.getByRole('button', { name: 'Stapley', exact: true }).click();
+  await expect(page.locator('#stapley-tab')).toBeVisible();
+  await page.locator('#stapley-tab').click();
   await expect(page.locator('#stapley')).not.toHaveClass(/is-hidden/);
 });
 
