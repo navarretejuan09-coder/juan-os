@@ -50,6 +50,28 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 .task-app{border:2px outset #fff;background:#c0c0c0;color:#111;padding:5px 10px;min-height:32px;font-size:12px}
 .game-board{display:grid;gap:5px;max-width:310px;margin:14px auto}.game-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.game-cell{aspect-ratio:1;border:2px solid #aaa;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}.game-cell.correct{background:#438b63;color:white}.game-cell.present{background:#c6a64c;color:white}.game-cell.absent{background:#656b73;color:white}.game-keyboard{display:grid;gap:5px;max-width:390px;margin:auto}.key-row{display:flex;justify-content:center;gap:4px}.game-key{flex:1;min-width:0;height:42px;border:0;border-radius:4px;background:#d5d5d5;font-weight:750}.game-key.wide{flex:1.5;font-size:11px}.game-key.correct{background:#438b63;color:white}.game-key.present{background:#c6a64c;color:white}.game-key.absent{background:#656b73;color:white}.mini-button{border:1px solid #777;background:#eee;padding:7px 10px;border-radius:5px;font-size:12px;font-weight:700}.terminal{background:#101a19;color:#b8f3c8;border-radius:7px;padding:13px;font:13px/1.6 monospace;min-height:220px}.terminal input{background:transparent;color:white;border:0;outline:0;font:inherit;width:70%}.achievement{display:inline-block;background:white;border:1px solid #aaa;border-radius:20px;padding:6px;margin:4px;font-size:12px}
 @media(max-width:600px){.game-key{height:45px}}
+
+/* Stapley — the red-stapler desktop sidekick */
+.stapley{position:fixed;right:clamp(10px,2.2vw,28px);bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;width:190px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;font-family:Tahoma,"Segoe UI",sans-serif}
+.stapley-bubble{position:relative;width:min(190px,calc(100vw - 28px));padding:10px 11px 9px;background:#fffdf2;color:#252525;border:2px solid #333;border-radius:8px;box-shadow:3px 4px 0 #00383a66;font-size:11px;line-height:1.35;pointer-events:auto;transform-origin:bottom right;animation:stapley-pop .28s cubic-bezier(.2,.8,.2,1)}
+.stapley-bubble:after{content:"";position:absolute;right:25px;bottom:-8px;width:12px;height:12px;background:#fffdf2;border-right:2px solid #333;border-bottom:2px solid #333;transform:rotate(45deg)}
+.stapley-bubble strong{display:block;font-size:12px;margin-bottom:3px;color:#a51e25}
+.stapley-bubble p{margin:0 13px 0 0}
+.stapley-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:7px}
+.stapley-actions button{border:1px solid #777;background:#e8e8e8;color:#222;padding:3px 7px;border-radius:3px;font:10px Tahoma,sans-serif;min-height:25px}
+.stapley-close{position:absolute;right:5px;top:4px;border:0!important;background:transparent!important;font-size:15px!important;padding:0 4px!important;min-height:20px!important}
+.stapley-mascot{width:82px;height:67px;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(2px 3px 0 #00383a70);animation:stapley-float 3.2s ease-in-out infinite;touch-action:manipulation}
+.stapley-mascot svg{width:100%;height:100%;overflow:visible;image-rendering:pixelated}
+.stapley-mascot:focus-visible{outline:2px dashed white;outline-offset:3px}
+.stapley-mascot .stapley-eye{transform-box:fill-box;transform-origin:center;animation:stapley-blink 5s infinite}
+.stapley.is-quiet .stapley-bubble{display:none}
+.stapley.is-hidden{display:none}
+.stapley-tab{position:fixed;right:10px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;border:2px outset #fff;background:#c0c0c0;color:#111;padding:6px 9px;font:11px Tahoma,sans-serif;box-shadow:2px 2px 0 #0004}
+@keyframes stapley-pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes stapley-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes stapley-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@media(max-width:600px){.stapley{right:8px;bottom:calc(56px + env(safe-area-inset-bottom));width:160px;gap:4px}.stapley-bubble{width:min(166px,calc(100vw - 22px));font-size:10px;padding:8px 9px}.stapley-bubble strong{font-size:11px}.stapley-mascot{width:66px;height:55px}.stapley-tab{right:8px;bottom:calc(55px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.stapley-mascot,.stapley-bubble,.stapley-eye{animation:none!important}}
 </style>
 </head>
 <body>
@@ -66,7 +88,35 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 <button class="tile" data-open="contact"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-mail"></use></svg></span><strong>Contact</strong><small>Let's connect</small></button>
 <button class="tile" id="launch-devword"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-game"></use></svg></span><strong>DevWord</strong><small>Daily word puzzle</small></button><button class="tile" id="launch-terminal"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-terminal"></use></svg></span><strong>Terminal</strong><small>Explore JuanOS</small></button><button class="tile" id="launch-trivia"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-brain"></use></svg></span><strong>Tech Trivia</strong><small>Test your knowledge</small></button></nav><div class="status"><span>● System ready</span><span>Ready</span></div></section>
 </main>
-<nav class="dock" aria-label="Quick navigation"><div class="dock-inner"><button class="start" id="start-button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark"><svg class="pixel-icon" aria-hidden="true"><use href="#px-monitor"></use></svg></span><span>Start</span></button><div id="task-apps"></div><span class="dock-label">JuanOS · Portfolio</span><span class="tray" id="clock" aria-label="Local time">12:00 AM</span></div></nav>
+
+<aside class="stapley" id="stapley" aria-label="Stapley desktop helper">
+ <div class="stapley-bubble" id="stapley-bubble" role="status" aria-live="polite">
+  <button class="stapley-close" id="stapley-close" aria-label="Hide Stapley's speech bubble">×</button>
+  <strong id="stapley-title">Stapley · Desktop assistant</strong>
+  <p id="stapley-message">Psst! I'm Stapley. I keep this desktop neatly fastened together. Tap me for a tour!</p>
+  <div class="stapley-actions"><button id="stapley-next" type="button">Tell me more ↗</button><button id="stapley-quiet" type="button">Quiet</button></div>
+ </div>
+ <button class="stapley-mascot" id="stapley-mascot" type="button" aria-label="Stapley the red stapler. Tap for a helpful tip." title="Hey! I'm Stapley. Tap for a tip.">
+  <svg viewBox="0 0 96 76" role="img" aria-label="A cheerful red pixel-art stapler with eyes">
+   <path d="M18 52h65v12H18z" fill="#252525"/><path d="M14 48h69v12H14z" fill="#b9b9b9" stroke="#292929" stroke-width="3"/>
+   <path d="M10 42h73v12H10z" fill="#e4e4e4" stroke="#292929" stroke-width="3"/><path d="M17 46h57v4H17z" fill="#8d8d8d"/>
+   <path d="M13 39V27q0-7 8-10l43-8q10-2 14 7l5 19q1 5-5 7H19q-6 0-6-3z" fill="#8e101b" stroke="#262626" stroke-width="3"/>
+   <path d="M19 27q1-5 7-7l36-7q8-1 10 6l4 14-57 9z" fill="#e52e38"/>
+   <path d="M23 25l35-7q7-1 9 5l-40 8z" fill="#ff6264"/>
+   <path d="M18 38h58v6H18z" fill="#a91822"/>
+   <path d="M27 36h14v3H27z" fill="#74101a" opacity=".65"/>
+   <rect x="45" y="30" width="9" height="3" fill="#f4d6d0"/>
+   <ellipse class="stapley-eye" cx="48" cy="26" rx="3.4" ry="4.2" fill="#fff"/><ellipse class="stapley-eye" cx="63" cy="23" rx="3.4" ry="4.2" fill="#fff"/>
+   <circle cx="49" cy="27" r="1.7" fill="#171717"/><circle cx="64" cy="24" r="1.7" fill="#171717"/>
+   <path d="M51 34q5 5 10-1" fill="none" stroke="#521018" stroke-width="2" stroke-linecap="square"/>
+   <path d="M12 42h8v5h-8z" fill="#f0c6c6" stroke="#262626" stroke-width="2"/>
+   <path d="M75 13l4-4 4 4" fill="none" stroke="#555" stroke-width="2"/>
+   <path d="M30 56h35" stroke="#777" stroke-width="2"/>
+  </svg>
+ </button>
+</aside>
+<button class="stapley-tab" id="stapley-tab" type="button" hidden>📎 Stapley</button>
+\n<nav class="dock" aria-label="Quick navigation"><div class="dock-inner"><button class="start" id="start-button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark"><svg class="pixel-icon" aria-hidden="true"><use href="#px-monitor"></use></svg></span><span>Start</span></button><div id="task-apps"></div><span class="dock-label">JuanOS · Portfolio</span><span class="tray" id="clock" aria-label="Local time">12:00 AM</span></div></nav>
 <aside class="start-menu" id="start-menu" aria-label="Start menu"><div class="start-banner">JuanOS</div><div class="start-items"><div class="start-group">Portfolio</div><button class="start-item" data-open="about"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-monitor"></use></svg></span>About Me</button><button class="start-item" data-open="experience"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-folder"></use></svg></span>Experience</button><button class="start-item" data-open="projects"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-puzzle"></use></svg></span>Projects</button><button class="start-item" data-open="skills"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-toolbox"></use></svg></span>Tech Stack</button><div class="start-group">Games & tools</div><button class="start-item" id="launch-devword"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-game"></use></svg></span>DevWord</button><button class="start-item" id="launch-terminal"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-terminal"></use></svg></span>Terminal</button><button class="start-item" id="launch-trivia"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-brain"></use></svg></span>Tech Trivia</button><button class="start-item" id="launch-achievements"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-award"></use></svg></span>Achievements</button><button class="start-item" data-open="resume"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-document"></use></svg></span>Resume</button><button class="start-item" data-open="contact"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-mail"></use></svg></span>Contact</button><hr class="start-divider"><a class="start-item" href="https://www.linkedin.com/in/juan-navarrete-07614b52/" target="_blank" rel="noreferrer" style="text-decoration:none"><span><svg class="pixel-icon" aria-hidden="true"><use href="#px-link"></use></svg></span>LinkedIn profile</a></div></aside>
 <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><section class="window"><header class="window-head"><span id="dialog-title">JuanOS</span><div style="display:flex;gap:4px"><button id="minimize" aria-label="Minimize" class="close">_</button><button id="maximize" aria-label="Maximize" class="close">□</button><button class="close" id="close" aria-label="Close window">×</button></div></header><div class="window-body" id="dialog-content"></div><footer class="window-foot">JuanOS · Personal Engineering Workstation</footer></section></div>
 <script>
@@ -135,5 +185,47 @@ function renderTrivia(){let q=qs[qi%qs.length];document.getElementById('tq').tex
 document.addEventListener('click',e=>{if(e.target.id==='tn'){qi++;renderTrivia();}});
 function renderBadges(){document.getElementById('progress').textContent=opened.size+' apps explored · '+badges.size+' achievements unlocked';document.getElementById('badges').innerHTML=['Curious explorer','Word wizard','Quick thinker'].map(x=>'<span class="achievement">'+(badges.has(x)?'🏅 ':'🔒 ')+x+'</span>').join('');}
 })();
-</script></body>
+</script>
+<script>
+(()=> {
+ const root=document.getElementById('stapley'); if(!root)return;
+ const bubble=document.getElementById('stapley-bubble'),title=document.getElementById('stapley-title'),message=document.getElementById('stapley-message');
+ const mascot=document.getElementById('stapley-mascot'),tab=document.getElementById('stapley-tab');
+ const tips=[
+  ["A quick tour?","Start with About Me, then peek at Experience. I promise the important bits are stapled together."],
+  ["The good stuff","Projects is where the engineering gets hands-on. Look for the AI workflows, architecture, and systems I've built."],
+  ["Hiring manager mode","Want the short version? Open Resume for the professional summary, or jump straight to LinkedIn."],
+  ["Feeling curious?","Try DevWord or Tech Trivia. Even a portfolio desktop deserves a little play."],
+  ["Behind the scenes","The Terminal has a few commands. Type help and see what JuanOS can do."],
+  ["Need to connect?","Open Contact and say hello. I won't let a good opportunity come loose."]
+ ];
+ let index=0,hideTimer;
+ function speak(head,body){title.textContent='Stapley · '+head;message.textContent=body;bubble.style.display='block';root.classList.remove('is-quiet');tab.hidden=true;clearTimeout(hideTimer);}
+ function next(){index=(index+1)%tips.length;speak(tips[index][0],tips[index][1]);}
+ mascot.addEventListener('click',()=>{if(root.classList.contains('is-quiet')){speak('Back on the job','Tap Tell me more for a tour, or choose any desktop icon.');return;}next();});
+ document.getElementById('stapley-next').addEventListener('click',next);
+ document.getElementById('stapley-quiet').addEventListener('click',()=>{root.classList.add('is-quiet');tab.hidden=false;});
+ document.getElementById('stapley-close').addEventListener('click',()=>{root.classList.add('is-hidden');tab.hidden=false;});
+ tab.addEventListener('click',()=>{root.classList.remove('is-hidden');speak('Reporting for duty','I'm Stapley. Tap me any time you want a hint.');});
+ document.addEventListener('click',e=>{
+  const item=e.target.closest('[data-open], [id^="launch-"]'); if(!item)return;
+  const key=item.dataset.open||item.id.replace('launch-','');
+  const context={
+   about:['A little about Juan','A software engineer who likes turning complex problems into useful, dependable products.'],
+   experience:['Career timeline','Explore the roles and the impact behind the work. Look for backend systems, product engineering, and AI.'],
+   projects:['Project showcase','This is my favorite drawer. Open Projects to see the systems and ideas brought to life.'],
+   skills:['Toolbox time','TypeScript, Node.js, PostgreSQL, AWS, and applied AI are some of the tools in Juan’s kit.'],
+   resume:['Resume ready','Open Resume for the concise overview. You can print or save it as a PDF from there.'],
+   contact:['Let’s connect','The Contact window has the links. Go on, make a connection!'],
+   devword:['Brain gears engaged','Six tries, five letters. Use the on-screen keys or your keyboard.'],
+   terminal:['Command central','Type help in the terminal to discover the available commands.'],
+   trivia:['Pop quiz!','A few engineering questions. No pressure — I’m only a stapler.'],
+   achievements:['Achievement unlocked?','Explore the desktop and games to collect a few badges.']
+  };
+  if(context[key]){index=(index+1)%tips.length;speak(context[key][0],context[key][1]);}
+ });
+ setTimeout(()=>speak('Welcome to JuanOS','I’m Stapley, your tiny desktop sidekick. Tap me for tips, or explore the icons. I promise not to paper-cut you.'),700);
+})();
+</script>
+</body>
 </html>
