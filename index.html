@@ -21,6 +21,31 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 @media(max-width:340px){.workspace{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media print{body{background:white}.shell,.dock,.dialog{display:none!important}body:after{content:"Open the online portfolio to view the interactive resume.";display:block}}
+
+/* Classic desktop shell */
+.desktop{max-width:none;margin:24px 0 0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.desktop .bar,.desktop .status{display:none}
+.workspace{max-width:230px;padding:0;display:grid;grid-template-columns:1fr;gap:3px;background:transparent}
+.tile{color:#fff;text-shadow:1px 1px 2px #00383a;min-height:82px;border:1px solid transparent;border-radius:3px}
+.tile:hover,.tile:focus-visible{background:#174e9caa;border:1px dotted #fff;outline:none}
+.tile small{color:#e1ffff}
+.dock{justify-content:flex-start;background:#c0c0c0;border-top:2px solid #fff;box-shadow:0 -2px 5px #00383a55;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.dock-inner{width:100%;gap:7px}
+.start{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 10px;border:2px outset #fff;border-radius:2px;background:#c0c0c0;color:#111;font-size:13px;box-shadow:1px 1px 0 #555}
+.start:active{border-style:inset}
+.start-mark{font-size:17px;line-height:1}
+.dock-label{border-left:1px solid #888;padding-left:12px;flex:1}
+.tray{margin-left:auto;border:1px inset #fff;padding:4px 9px;min-width:66px;text-align:center;color:#222;font-size:12px}
+.start-menu{display:none;position:fixed;left:6px;bottom:calc(46px + env(safe-area-inset-bottom));z-index:9;width:min(270px,calc(100vw - 12px));background:#c0c0c0;border:2px outset #fff;box-shadow:4px 4px 0 #0005;padding:5px}
+.start-menu.show{display:flex}
+.start-banner{width:38px;flex:none;background:linear-gradient(180deg,#102e68,#087e83);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:8px 4px;font-weight:800;letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px}
+.start-items{flex:1;display:flex;flex-direction:column;gap:2px}
+.start-item{border:0;background:transparent;color:#111;text-align:left;padding:9px 10px;display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px}
+.start-item:hover,.start-item:focus-visible{background:#102e68;color:#fff;outline:none}
+.start-item span:first-child{font-size:19px;width:24px;text-align:center}
+.start-divider{border:0;border-top:1px solid #888;border-bottom:1px solid #fff;margin:4px 2px}
+@media(max-width:600px){.desktop{margin-top:18px}.workspace{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tile{min-height:76px;padding:7px 3px}.dock-label{font-size:10px}.tray{min-width:58px;padding:4px 5px}}
+
 </style>
 </head>
 <body>
@@ -36,7 +61,8 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 <button class="tile" data-open="contact"><span class="emoji">✉️</span><strong>Contact</strong><small>Let's connect</small></button>
 </nav><div class="status"><span>● System ready</span><span>Touch-friendly · Keyboard accessible</span></div></section>
 </main>
-<nav class="dock" aria-label="Quick navigation"><div class="dock-inner"><button class="start" data-open="about">JN · Menu</button><span class="dock-label">Select a section above to explore</span></div></nav>
+<nav class="dock" aria-label="Quick navigation"><div class="dock-inner"><button class="start" id="start-button" aria-expanded="false" aria-controls="start-menu"><span class="start-mark">🪟</span><span>Start</span></button><span class="dock-label">JuanOS · Portfolio</span><span class="tray" id="clock" aria-label="Local time">12:00 AM</span></div></nav>
+<aside class="start-menu" id="start-menu" aria-label="Start menu"><div class="start-banner">JuanOS</div><div class="start-items"><button class="start-item" data-open="about"><span>🖥️</span>About Me</button><button class="start-item" data-open="experience"><span>📁</span>Experience</button><button class="start-item" data-open="projects"><span>🧩</span>Projects</button><button class="start-item" data-open="skills"><span>🧰</span>Tech Stack</button><button class="start-item" data-open="resume"><span>📄</span>Resume</button><button class="start-item" data-open="contact"><span>✉️</span>Contact</button><hr class="start-divider"><a class="start-item" href="https://www.linkedin.com/in/juan-navarrete-07614b52/" target="_blank" rel="noreferrer" style="text-decoration:none"><span>🔗</span>LinkedIn profile</a></div></aside>
 <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><section class="window"><header class="window-head"><span id="dialog-title">JuanOS</span><button class="close" id="close" aria-label="Close window">×</button></header><div class="window-body" id="dialog-content"></div><footer class="window-foot">JuanOS · Personal Engineering Workstation</footer></section></div>
 <script>
 (()=>{
@@ -48,13 +74,17 @@ skills:{title:"Technical Toolkit",html:`<h2>Tools I use to build and operate sof
 resume:{title:"Resume — Juan Navarrete",html:`<h2>Juan Navarrete</h2><p><b>Senior Software Engineer · AI & Full-Stack Systems</b><br>San Diego, California</p><p>Software engineer with 7+ years of experience building scalable web applications, backend platforms, and AI-assisted workflows. Strong focus on TypeScript, Node.js, PostgreSQL, AWS, and practical agentic AI systems. Experienced across architecture, API design, data modeling, testing, observability, and product delivery.</p><h3>Core strengths</h3><p>Backend and API architecture · Agentic AI and RAG · Data-intensive applications · Full-stack product development · Event-driven systems · Production reliability</p><h3>Experience</h3><p><b>Endpoint / First American</b> — Software Engineer (Jul 2021–Present)<br>AI-enabled communications, backend services, prompt/template platforms, PostgreSQL, AWS, event-driven integrations.</p><p><b>BTAS</b> — Software Engineer (Feb 2020–Jun 2021)<br>Web application development with Vue, SharePoint, Redux, and automated testing.</p><p><b>Aerospace</b> — Member of Technical Staff (Oct 2017–Feb 2019)<br>Software supporting aerospace and defense operations.</p><h3>Education</h3><p>Bachelor's degree in Aquatic Biology</p><div class="linkrow"><button class="action" onclick="window.print()">Print / Save as PDF</button></div>`},
 contact:{title:"Get in touch",html:`<h2>Let's build something meaningful.</h2><p>Interested in senior software engineering opportunities focused on backend platforms, full-stack product development, or applied AI systems? I'd be glad to connect.</p><div class="linkrow"><a href="https://www.linkedin.com/in/juan-navarrete-07614b52/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/navarretejuan09-coder" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:">Email me</a></div>`}
 };
+const startButton=document.getElementById('start-button'),startMenu=document.getElementById('start-menu'),clock=document.getElementById('clock');
+function toggleStart(force){const show=typeof force==='boolean'?force:!startMenu.classList.contains('show');startMenu.classList.toggle('show',show);startButton.setAttribute('aria-expanded',String(show));}
+startButton.addEventListener('click',()=>toggleStart());
+function updateClock(){clock.textContent=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());}updateClock();setInterval(updateClock,30000);
 const dialog=document.getElementById('dialog'),title=document.getElementById('dialog-title'),content=document.getElementById('dialog-content'),close=document.getElementById('close');
 let previous=null;
-function openSection(key){const item=sections[key];if(!item)return;previous=document.activeElement;title.textContent=item.title;content.innerHTML=item.html;dialog.classList.add('show');document.body.style.overflow='hidden';close.focus()}
+function openSection(key){const item=sections[key];if(!item)return;toggleStart(false);previous=document.activeElement;title.textContent=item.title;content.innerHTML=item.html;dialog.classList.add('show');document.body.style.overflow='hidden';close.focus()}
 function closeDialog(){dialog.classList.remove('show');document.body.style.overflow='';if(previous&&previous.focus)previous.focus()}
-document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open]');if(trigger){openSection(trigger.dataset.open);return}if(e.target===dialog)closeDialog()});
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open]');if(trigger){openSection(trigger.dataset.open);return}if(e.target===dialog)closeDialog();if(!e.target.closest('#start-menu')&&!e.target.closest('#start-button'))toggleStart(false)});
 close.addEventListener('click',closeDialog);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.classList.contains('show'))closeDialog()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.classList.contains('show'))closeDialog();else if(e.key==='Escape')toggleStart(false)});
 })();
 </script>
 </body>
