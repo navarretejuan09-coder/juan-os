@@ -20,6 +20,13 @@ test('Start menu opens a portfolio section', async ({ page }) => {
   await expect(page.locator('#dialog-title')).toHaveText('Professional Experience');
 });
 
+test('Architecture Lab presents a grounded technical case study', async ({ page }) => {
+  await page.locator('[data-open="architecture"].tile').click();
+  await expect(page.locator('#dialog-title')).toHaveText('Architecture Lab');
+  await expect(page.locator('#dialog-content')).toContainText('Deterministic over speculative');
+  await expect(page.locator('#dialog-content svg[role="img"]')).toBeVisible();
+});
+
 test('DevWord accepts on-screen keyboard input', async ({ page }) => {
   await page.locator('.tile#desktop-launch-devword').click();
   await expect(page.locator('#dialog-title')).toContainText('DevWord');
