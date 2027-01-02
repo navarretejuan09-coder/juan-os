@@ -85,13 +85,13 @@ test('all inline JavaScript parses without syntax errors', () => {
 test('desktop and game controls are present in the page markup', () => {
   for (const id of [
     'start-button', 'start-menu', 'dialog', 'dialog-title', 'dialog-content',
-    'close', 'launch-devword', 'launch-terminal', 'launch-trivia',
+    'close', 'desktop-launch-devword', 'launch-terminal', 'launch-trivia',
     'launch-achievements', 'stapley-next', 'stapley-quiet', 'stapley-close',
     'stapley-tab', 'stapley-mascot'
   ]) {
     assert.match(html, new RegExp(`id=["']${id}["']`), `Missing #${id}`);
   }
-  assert.match(html, /data-open=["']about["']/);
+  assert.match(html, /data-open=["']about["']/);\n  assert.match(html, /data-launch=["']devword["']/);\n  assert.match(html, /data-open=["']architecture["']/);\n  assert.match(html, /@media print[^}]*dialog/);
 });
 
 test('Stapley initializes its controls and advances to another tip', () => {
@@ -131,3 +131,4 @@ test('tapping the Stapley mascot restores a quiet assistant', () => {
   assert.equal(elements['stapley-tab'].hidden, true);
   assert.match(elements['stapley-title'].textContent, /Back on the job/);
 });
+\ntest('HTML element IDs are unique', () => {\n  const ids = [...html.matchAll(/\\bid=[\"']([^\"']+)[\"']/g)].map((match) => match[1]);\n  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);\n  assert.deepEqual([...new Set(duplicates)], [], 'Duplicate IDs: ' + [...new Set(duplicates)].join(', '));\n});\n
