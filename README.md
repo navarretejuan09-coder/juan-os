@@ -2,6 +2,10 @@
 
 A Windows 95-inspired, mobile-responsive engineering portfolio built with vanilla HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
+## Live site
+
+**[Open JuanOS — Juan Navarrete's Portfolio](https://navarretejuan09-coder.github.io/juan-os/)**
+
 ## Explore
 
 - **Professional portfolio:** About, Experience, Projects, Technical Toolkit, Resume, and Contact.
