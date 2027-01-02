@@ -94,7 +94,7 @@ test('desktop and game controls are present in the page markup', () => {
   assert.match(html, /data-open=["']about["']/);
   assert.match(html, /data-launch=["']devword["']/);
   assert.match(html, /data-open=["']architecture["']/);
-  assert.match(html, /@media print[^}]*dialog/);\n  assert.match(html, /data-launch=["']devword["']/);\n  assert.match(html, /data-open=["']architecture["']/);\n  assert.match(html, /@media print[^}]*dialog/);
+  assert.match(html, /@media print[^}]*dialog/);
 });
 
 test('Stapley initializes its controls and advances to another tip', () => {
