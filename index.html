@@ -86,7 +86,7 @@ button,a{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;
 <button class="tile" data-open="skills"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-toolbox"></use></svg></span><strong>Tech Stack</strong><small>Tools & capabilities</small></button>
 <button class="tile" data-open="resume"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-document"></use></svg></span><strong>Resume</strong><small>Professional summary</small></button>
 <button class="tile" data-open="contact"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-mail"></use></svg></span><strong>Contact</strong><small>Let's connect</small></button>
-<button class="tile" id="desktop-launch-devword"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-game"></use></svg></span><strong>DevWord</strong><small>Daily word puzzle</small></button><button class="tile" id="launch-terminal"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-terminal"></use></svg></span><strong>Terminal</strong><small>Explore JuanOS</small></button><button class="tile" id="launch-trivia"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-brain"></use></svg></span><strong>Tech Trivia</strong><small>Test your knowledge</small></button></nav><div class="status"><span>● System ready</span><span>Ready</span></div></section>
+<button class="tile" id="desktop-launch-devword" data-launch="devword"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-game"></use></svg></span><strong>DevWord</strong><small>Daily word puzzle</small></button><button class="tile" id="launch-terminal"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-terminal"></use></svg></span><strong>Terminal</strong><small>Explore JuanOS</small></button><button class="tile" id="launch-trivia"><span class="emoji"><svg class="pixel-icon" aria-hidden="true"><use href="#px-brain"></use></svg></span><strong>Tech Trivia</strong><small>Test your knowledge</small></button></nav><div class="status"><span>● System ready</span><span>Ready</span></div></section>
 </main>
 
 <aside class="stapley" id="stapley" aria-label="Stapley desktop helper">
@@ -211,8 +211,8 @@ function renderBadges(){document.getElementById('progress').textContent=opened.s
  document.getElementById('stapley-close').addEventListener('click',()=>{root.classList.add('is-hidden');tab.hidden=false;});
  tab.addEventListener('click',()=>{root.classList.remove('is-hidden');speak("Reporting for duty","I'm Stapley. Tap me any time you want a hint.");});
  document.addEventListener('click',e=>{
-  const item=e.target.closest('[data-open], [id^="launch-"]'); if(!item)return;
-  const key=item.dataset.open||item.id.replace('launch-','');
+  const item=e.target.closest('[data-open], [data-launch], [id^="launch-"]'); if(!item)return;
+  const key=item.dataset.open||item.dataset.launch||item.id.replace('launch-','');
   const context={
    about:['A little about Juan','A software engineer who likes turning complex problems into useful, dependable products.'],
    experience:['Career timeline','Explore the roles and the impact behind the work. Look for backend systems, product engineering, and AI.'],
