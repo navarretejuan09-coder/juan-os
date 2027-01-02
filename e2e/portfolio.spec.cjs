@@ -21,8 +21,7 @@ test('Start menu opens a portfolio section', async ({ page }) => {
 });
 
 test('DevWord accepts on-screen keyboard input', async ({ page }) => {
-  // The desktop tile and Start-menu item share a legacy ID; scope to the desktop tile.
-  await page.locator('.tile#launch-devword').click();
+  await page.locator('.tile#desktop-launch-devword').click();
   await expect(page.locator('#dialog-title')).toContainText('DevWord');
   await page.locator('#gw-keys').getByRole('button', { name: 'A', exact: true }).click();
   await expect(page.locator('#gw-board .game-row').first()).toContainText('A');
@@ -31,6 +30,7 @@ test('DevWord accepts on-screen keyboard input', async ({ page }) => {
 test('Stapley helper controls work with real pointer clicks', async ({ page, isMobile }) => {
   // Wait for the helper script to attach its real DOM event handlers before interacting.
   await expect(page.locator('#stapley')).toHaveAttribute('data-stapley-controls-ready', 'true');
+  if (isMobile) await page.locator('#stapley-mascot').click();
   await expect(page.locator('#stapley-bubble')).toBeVisible();
   await expect(page.locator('#stapley-quiet')).toBeVisible();
   await page.locator('#stapley-quiet').click();
