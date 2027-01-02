@@ -28,7 +28,7 @@ test('DevWord accepts on-screen keyboard input', async ({ page }) => {
   await expect(page.locator('#gw-board .game-row').first()).toContainText('A');
 });
 
-test('Stapley helper controls work with real pointer clicks', async ({ page }) => {
+test('Stapley helper controls work with real pointer clicks', async ({ page, isMobile }) => {
   // Wait for the helper script to attach its real DOM event handlers before interacting.
   await expect(page.locator('#stapley')).toHaveAttribute('data-stapley-controls-ready', 'true');
   await expect(page.locator('#stapley-bubble')).toBeVisible();
