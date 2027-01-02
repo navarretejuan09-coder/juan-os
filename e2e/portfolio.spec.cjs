@@ -29,6 +29,10 @@ test('DevWord accepts on-screen keyboard input', async ({ page }) => {
 });
 
 test('Stapley helper controls work with real pointer clicks', async ({ page }) => {
+  // Wait for the helper script to attach its real DOM event handlers before interacting.
+  await expect(page.locator('#stapley')).toHaveAttribute('data-stapley-controls-ready', 'true');
+  await expect(page.locator('#stapley-bubble')).toBeVisible();
+  await expect(page.locator('#stapley-quiet')).toBeVisible();
   await page.locator('#stapley-quiet').click();
   await expect(page.locator('#stapley')).toHaveClass(/is-quiet/);
   await page.locator('#stapley-mascot').click();
